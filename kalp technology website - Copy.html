@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalp Technology Web</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: #f5f6fa;
+      color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(90deg, #4f46e5, #ec4899);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo img {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .logo h1 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    /* ===== TOOLBAR ===== */
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .tools input {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      width: 180px;
+    }
+    .tools button {
+      background: white;
+      color: #4f46e5;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+    .tools button:hover {
+      background: #ec4899;
+      color: white;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .article {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .article:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .article img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .article-content {
+      padding: 20px;
+    }
+    .article h3 {
+      font-size: 20px;
+      color: #1e1e1e;
+      margin-bottom: 10px;
+    }
+    .article p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+    .author {
+      font-size: 13px;
+      color: #666;
+      font-style: italic;
+    }
+    .date {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    /* ===== ABOUT & CONTACT ===== */
+    .info-section {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      margin-top: 40px;
+    }
+    .info-section h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #4f46e5;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 50px;
+      padding-bottom: 30px;
+    }
+
+    /* ===== POPUP FORM ===== */
+    #articleForm {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border-radius: 10px;
+      z-index: 100;
+      width: 300px;
+    }
+    #articleForm input, #articleForm textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #articleForm button {
+      width: 100%;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Kalp Technology Logo">
+      <h1>Kalp Technology Web</h1>
+    </div>
+    <div class="tools">
+      <input type="text" id="search" placeholder="Search articles...">
+      <button onclick="generateAIArticle()">🧠 Generate AI Article</button>
+      <button onclick="openForm()">✍️ Post New Article</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="articles" id="articles">
+      <!-- Articles will appear here -->
+    </section>
+
+    <div class="info-section">
+      <h2>About Us</h2>
+      <p><strong>Vikalp Tripathi</strong></p>
+      <p>Information Technology</p>
+      <p>Chhatrapati Sahu Ji Maharaj Government Polytechnic, Ambedkarnagar</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Contact Us</h2>
+      <p>📞 <strong>9598039193</strong></p>
+      <p>For any queries or collaboration, feel free to contact.</p>
+    </div>
+  </div>
+
+  <footer>
+    Made with ❤️ by <span>Vikalp Tripathi</span> • Kalp Technology Web
+  </footer>
+
+  <!-- ===== POST FORM ===== -->
+  <div id="articleForm">
+    <h3>📝 New Article</h3>
+    <input type="text" id="title" placeholder="Title">
+    <textarea id="content" rows="4" placeholder="Content"></textarea>
+    <button onclick="addArticle()">Post</button>
+  </div>
+
+  <script>
+    const articlesDiv = document.getElementById("articles");
+
+    function getRandomPastDate() {
+      const today = new Date();
+      const pastDays = Math.floor(Math.random() * 10) + 1; // 1 to 10 days ago
+      const pastDate = new Date(today);
+      pastDate.setDate(today.getDate() - pastDays);
+      return pastDate.toLocaleDateString();
+    }
+
+    const initialArticles = [
+      {
+        title: "AI in Healthcare",
+        content: "Artificial Intelligence is revolutionizing healthcare by enabling faster and more accurate diagnosis, personalized treatment plans, and predictive analytics. AI-powered tools assist doctors in interpreting medical images, predicting disease progression, and even managing patient care efficiently. In 2025, AI is expected to further improve patient outcomes and reduce healthcare costs globally.",
+        img: "https://images.unsplash.com/photo-1581091012184-7ec9c6d4c2ee?w=1200&q=80"
+      },
+      {
+        title: "Machine Learning Advances",
+        content: "Machine Learning continues to evolve with new algorithms and techniques that enhance automation, predictive analysis, and intelligent decision-making. Businesses and industries leverage ML to optimize operations, forecast trends, and gain insights from large datasets. Its applications in finance, retail, and research are transforming how we interact with technology daily.",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80"
+      },
+      {
+        title: "AI in Education",
+        content: "AI-driven education platforms provide personalized learning experiences, adaptive testing, and automated grading systems. These technologies help students learn at their own pace and allow educators to focus on creative teaching. In addition, AI-powered tools offer virtual tutors, intelligent course recommendations, and career guidance, reshaping modern education.",
+        img: "https://images.unsplash.com/photo-1581091012184-7ec9c6d4c2ee?w=1200&q=80"
+      },
+      {
+        title: "Robotics Integration",
+        content: "Advanced robotics integrated with AI is transforming industries such as manufacturing, logistics, healthcare, and even households. Robots can now perform repetitive tasks with precision, assist in surgeries, and automate complex workflows. The combination of AI and robotics is creating safer, more efficient environments and opening new possibilities in automation.",
+        img: "https://images.unsplash.com/photo-1581092580491-2691f4c7e4d6?w=1200&q=80"
+      },
+      {
+        title: "AI and Cybersecurity",
+        content: "Cybersecurity is strengthened by AI through real-time threat detection, predictive defense systems, and automated responses to breaches. AI systems analyze network traffic, identify anomalies, and help prevent cyber attacks before they cause damage. Businesses increasingly rely on AI to safeguard sensitive data and maintain secure digital operations.",
+        img: "https://images.unsplash.com/photo-1591696205602-79f58d1d53c7?w=1200&q=80"
+      },
+      {
+        title: "Natural Language Processing",
+        content: "Natural Language Processing allows machines to understand, interpret, and respond to human language. This technology powers chatbots, virtual assistants, translators, and content analysis tools. With NLP, communication between humans and machines becomes seamless, enabling intelligent interactions and opening doors for improved customer service and automation.",
+        img: "https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?w=1200&q=80"
+      },
+      {
+        title: "AI in Finance",
+        content: "The finance industry is leveraging AI for fraud detection, algorithmic trading, and personalized financial advice. AI systems analyze vast amounts of financial data to identify trends, assess risks, and optimize investment strategies. Banks and fintech companies are using AI to improve customer service, streamline operations, and make data-driven decisions faster.",
+        img: "https://images.unsplash.com/photo-1526378728713-4f9efc9ec414?w=1200&q=80"
+      },
+      {
+        title: "Autonomous Vehicles",
+        content: "AI-driven autonomous vehicles are transforming transportation by improving road safety, reducing accidents, and optimizing traffic flow. Self-driving cars use AI algorithms, sensors, and cameras to navigate roads and make real-time decisions. The technology promises a future with more efficient transport systems, fewer traffic jams, and enhanced mobility for all.",
+        img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1200&q=80"
+      },
+      {
+        title: "AI in Agriculture",
+        content: "AI applications in agriculture include precision farming, drone monitoring, soil analysis, and predictive crop management. These technologies help farmers optimize yields, reduce waste, and make data-driven decisions. AI in agriculture ensures sustainable farming practices and addresses challenges like climate change and resource management.",
+        img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1200&q=80"
+      },
+      {
+        title: "Future of AI",
+        content: "The future of AI is full of possibilities, from intelligent assistants to autonomous systems across industries. AI will continue to impact healthcare, education, transportation, and entertainment, creating opportunities for innovation and productivity. Ethical considerations, responsible AI, and human-AI collaboration will shape the next wave of technological advancement.",
+        img: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=1200&q=80"
+      }
+    ];
+
+    function loadInitialArticles() {
+      initialArticles.forEach(article => {
+        const date = getRandomPastDate();
+        const articleHTML = `
+          <div class="article">
+            <img src="${article.img}" alt="${article.title}">
+            <div class="article-content">
+              <h3>${article.title}</h3>
+              <p>${article.content}</p>
+              <div class="author">Posted by <strong>Vikalp Tripathi</strong></div>
+              <div class="date">📅 Posted on ${date}</div>
+            </div>
+          </div>`;
+        articlesDiv.insertAdjacentHTML("beforeend", articleHTML);
+      });
+    }
+
+    window.onload = loadInitialArticles;
+
+    function generateAIArticle() {
+      const date = getRandomPastDate();
+      const article = `
+        <div class="article">
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=1200&q=80" alt="AI">
+          <div class="article-content">
+            <h3>AI Generated Future</h3>
+            <p>AI is shaping the future of technology with automation, learning, and intelligent systems. It continues to revolutionize industries in 2025, opening new possibilities for innovation, productivity, and human progress in every sector of life.</p>
+            <div class="author">Posted by <strong>Vikalp Tripathi (AI)</strong></div>
+            <div class="date">📅 Posted on ${date}</div>
+          </div>
+        </div>`;
+      articlesDiv.insertAdjacentHTML("afterbegin", article);
+    }
+
+    function openForm() {
+      document.getElementById("articleForm").style.display = "block";
+    }
+
+    function addArticle() {
+      const title = document.getElementById("title").value;
+      const content = document.getElementById("content").value;
+
+      if (title && content) {
+        const date = getRandomPastDate();
+        const newArticle = `
+          <div class="article">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80" alt="Custom">
+            <div class="article-content">
+              <h3>${title}</h3>
+              <p>${content}</p>
+              <div class="author">Posted by <strong>Vikalp Tripathi</strong></div>
+              <div class="date">📅 Posted on ${date}</div>
+            </div>
+          </div>`;
+        articlesDiv.insertAdjacentHTML("afterbegin", newArticle);
+        document.getElementById("articleForm").style.display = "none";
+        document.getElementById("title").value = "";
+        document.getElementById("content").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
